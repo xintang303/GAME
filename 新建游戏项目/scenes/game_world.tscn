@@ -1,0 +1,552 @@
+[gd_scene load_steps=25 format=3 uid="uid://c8yvxg3ulq3a0"]
+
+[ext_resource type="Script" path="res://scripts/player/Player.cs" id="1_8vuf8"]
+[ext_resource type="Script" path="res://scripts/objects/Item.cs" id="2_7x5r2"]
+[ext_resource type="Script" path="res://scripts/objects/Door.cs" id="3_door1"]
+[ext_resource type="Script" path="res://scripts/objects/NPC.cs" id="4_npc1"]
+[ext_resource type="Script" path="res://scripts/managers/MissionManager.cs" id="5_mission"]
+[ext_resource type="Script" path="res://scripts/managers/EndingManager.cs" id="6_ending"]
+[ext_resource type="Script" path="res://scripts/ui/GameHUD.cs" id="7_hud"]
+[ext_resource type="Script" path="res://scripts/ui/TimerDisplay.cs" id="8_timer"]
+[ext_resource type="Script" path="res://scripts/ui/BehaviorLog.cs" id="9_log"]
+[ext_resource type="Script" path="res://scripts/ui/InventoryDisplay.cs" id="10_inv"]
+[ext_resource type="Script" path="res://scripts/ui/EndingScreen.cs" id="11_end"]
+[ext_resource type="Script" path="res://scripts/GameController.cs" id="12_controller"]
+[ext_resource type="Script" path="res://scripts/ui/DialogueSystem.cs" id="13_dialogue"]
+[ext_resource type="Script" path="res://scripts/ui/DoorInteractionPanel.cs" id="14_doorpanel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall1"]
+size = Vector2(1400, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall2"]
+size = Vector2(1400, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall3"]
+size = Vector2(20, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall4"]
+size = Vector2(20, 1000)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interact"]
+radius = 60.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_item"]
+radius = 15.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_npc"]
+radius = 25.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_npc_interact"]
+radius = 70.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 100)
+
+[node name="GameWorld" type="Node2D"]
+script = ExtResource("12_controller")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 1500.0
+offset_bottom = 1100.0
+color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="WallTop" type="StaticBody2D" parent="Walls"]
+position = Vector2(500, -190)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallTop"]
+shape = SubResource("RectangleShape2D_wall1")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallTop"]
+offset_left = -700.0
+offset_top = -10.0
+offset_right = 700.0
+offset_bottom = 10.0
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="WallBottom" type="StaticBody2D" parent="Walls"]
+position = Vector2(500, 810)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallBottom"]
+shape = SubResource("RectangleShape2D_wall2")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallBottom"]
+offset_left = -700.0
+offset_top = -10.0
+offset_right = 700.0
+offset_bottom = 10.0
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="WallLeft" type="StaticBody2D" parent="Walls"]
+position = Vector2(-190, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallLeft"]
+shape = SubResource("RectangleShape2D_wall3")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallLeft"]
+offset_left = -10.0
+offset_top = -500.0
+offset_right = 10.0
+offset_bottom = 500.0
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="WallRight" type="StaticBody2D" parent="Walls"]
+position = Vector2(1190, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/WallRight"]
+shape = SubResource("RectangleShape2D_wall4")
+
+[node name="ColorRect" type="ColorRect" parent="Walls/WallRight"]
+offset_left = -10.0
+offset_top = -500.0
+offset_right = 10.0
+offset_bottom = 500.0
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(100, 300)
+script = ExtResource("1_8vuf8")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Polygon2D" parent="Player"]
+scale = Vector2(0.8, 0.8)
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)
+uv = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)
+color = Color(0.2, 0.6, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_player")
+
+[node name="InteractionArea" type="Area2D" parent="Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/InteractionArea"]
+shape = SubResource("CircleShape2D_interact")
+
+[node name="NameLabel" type="Label" parent="Player"]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = -20.0
+text = "玩家"
+horizontal_alignment = 1
+
+[node name="KeyItem" type="StaticBody2D" parent="."]
+position = Vector2(200, 150)
+script = ExtResource("2_7x5r2")
+Type = 0
+ItemName = "钥匙"
+Description = "一把古老的钥匙，可以打开某些门"
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Polygon2D" parent="KeyItem"]
+modulate = Color(1, 0.8, 0, 1)
+polygon = PackedVector2Array(-15, -15, 15, -15, 15, 15, -15, 15)
+uv = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KeyItem"]
+shape = SubResource("CircleShape2D_item")
+
+[node name="Label" type="Label" parent="KeyItem"]
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = -10.0
+text = "🔑"
+horizontal_alignment = 1
+
+[node name="ExplosiveItem" type="StaticBody2D" parent="."]
+position = Vector2(800, 500)
+script = ExtResource("2_7x5r2")
+Type = 1
+ItemName = "炸药"
+Description = "危险的炸药，可以炸开障碍物"
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Polygon2D" parent="ExplosiveItem"]
+modulate = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(-15, -15, 15, -15, 15, 15, -15, 15)
+uv = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosiveItem"]
+shape = SubResource("CircleShape2D_item")
+
+[node name="Label" type="Label" parent="ExplosiveItem"]
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = -10.0
+text = "💣"
+horizontal_alignment = 1
+
+[node name="NPC" type="CharacterBody2D" parent="." groups=["npc"]]
+position = Vector2(500, 500)
+script = ExtResource("4_npc1")
+NpcName = "守卫"
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Polygon2D" parent="NPC"]
+modulate = Color(0.8, 0.6, 1, 1)
+polygon = PackedVector2Array(-25, -25, 25, -25, 25, 25, -25, 25)
+uv = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC"]
+shape = SubResource("CircleShape2D_npc")
+
+[node name="InteractionArea" type="Area2D" parent="NPC"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC/InteractionArea"]
+shape = SubResource("CircleShape2D_npc_interact")
+
+[node name="NameLabel" type="Label" parent="NPC"]
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = -20.0
+text = "守卫"
+horizontal_alignment = 1
+
+[node name="DialogueLabel" type="Label" parent="NPC"]
+offset_left = -100.0
+offset_top = -70.0
+offset_right = 100.0
+offset_bottom = -40.0
+text = "..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ExitDoor" type="StaticBody2D" parent="."]
+position = Vector2(1100, 300)
+script = ExtResource("3_door1")
+CanBePersuaded = true
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Polygon2D" parent="ExitDoor"]
+modulate = Color(0.5, 0.3, 0.1, 1)
+polygon = PackedVector2Array(-30, -50, 30, -50, 30, 50, -30, 50)
+uv = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Label" type="Label" parent="ExitDoor"]
+offset_left = -30.0
+offset_top = -70.0
+offset_right = 30.0
+offset_bottom = -40.0
+text = "🔒"
+horizontal_alignment = 1
+
+[node name="Managers" type="Node" parent="."]
+
+[node name="MissionManager" type="Node" parent="Managers"]
+script = ExtResource("5_mission")
+
+[node name="EndingManager" type="Node" parent="Managers"]
+script = ExtResource("6_ending")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="GameHUD" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_hud")
+
+[node name="TimerDisplay" type="Control" parent="UI/GameHUD"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 100.0
+script = ExtResource("8_timer")
+
+[node name="BackgroundPanel" type="Panel" parent="UI/GameHUD/TimerDisplay"]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 80.0
+
+[node name="DifficultyLabel" type="Label" parent="UI/GameHUD/TimerDisplay"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 175.0
+offset_bottom = 25.0
+text = "难度: 普通 (60秒)"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="UI/GameHUD/TimerDisplay"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 25.0
+offset_right = 170.0
+offset_bottom = 55.0
+text = "01:00"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="UI/GameHUD/TimerDisplay"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 55.0
+offset_right = 170.0
+offset_bottom = 75.0
+text = "充裕"
+horizontal_alignment = 1
+
+[node name="BehaviorLog" type="Control" parent="UI/GameHUD"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 400.0
+offset_right = 320.0
+offset_bottom = 700.0
+script = ExtResource("9_log")
+
+[node name="TitleLabel" type="Label" parent="UI/GameHUD/BehaviorLog"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 30.0
+text = "行为记录"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/GameHUD/BehaviorLog"]
+layout_mode = 0
+offset_top = 35.0
+offset_right = 300.0
+offset_bottom = 300.0
+
+[node name="LogContainer" type="VBoxContainer" parent="UI/GameHUD/BehaviorLog/ScrollContainer"]
+layout_mode = 2
+
+[node name="InventoryDisplay" type="Control" parent="UI/GameHUD"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 220.0
+offset_bottom = 200.0
+script = ExtResource("10_inv")
+
+[node name="KeyPanel" type="Panel" parent="UI/GameHUD/InventoryDisplay"]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 40.0
+
+[node name="KeyLabel" type="Label" parent="UI/GameHUD/InventoryDisplay/KeyPanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 190.0
+offset_bottom = 30.0
+text = "🔑 ???"
+
+[node name="ExplosivePanel" type="Panel" parent="UI/GameHUD/InventoryDisplay"]
+layout_mode = 0
+offset_top = 50.0
+offset_right = 200.0
+offset_bottom = 90.0
+
+[node name="ExplosiveLabel" type="Label" parent="UI/GameHUD/InventoryDisplay/ExplosivePanel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 190.0
+offset_bottom = 30.0
+text = "💣 ???"
+
+[node name="MissionLabel" type="Label" parent="UI/GameHUD"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 20.0
+offset_right = 500.0
+offset_bottom = 50.0
+text = "任务: 逃离设施"
+horizontal_alignment = 1
+
+[node name="ControlsLabel" type="Label" parent="UI/GameHUD"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 720.0
+offset_right = 450.0
+offset_bottom = 950.0
+text = "控制说明:\nWASD / 方向键 - 移动\nE - 交互\n门边按 1 - 使用钥匙\n门边按 2 - 使用炸药\n门边按 3 - 说服NPC(需先对话)\nNPC旁按 T - 对话\nNPC旁按 K - 攻击\nNPC旁按 P - 说服\n\n难度切换:\nF4 - 循环切换难度\n1 - 简单(120秒)\n2 - 普通(60秒)\n3 - 困难(30秒)\nF5 - 重新开始"
+
+[node name="DialogueSystem" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("13_dialogue")
+
+[node name="DialoguePanel" type="Panel" parent="UI/DialogueSystem"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -200.0
+offset_right = 400.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="SpeakerLabel" type="Label" parent="UI/DialogueSystem/DialoguePanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 40.0
+text = "说话人"
+
+[node name="ContentLabel" type="Label" parent="UI/DialogueSystem/DialoguePanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 780.0
+offset_bottom = 120.0
+text = "对话内容..."
+autowrap_mode = 2
+
+[node name="OptionsContainer" type="VBoxContainer" parent="UI/DialogueSystem/DialoguePanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 130.0
+offset_right = 780.0
+offset_bottom = 170.0
+
+[node name="DoorInteractionPanel" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("14_doorpanel")
+
+[node name="Panel" type="Panel" parent="UI/DoorInteractionPanel"]
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 300.0
+
+[node name="TitleLabel" type="Label" parent="UI/DoorInteractionPanel/Panel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 240.0
+offset_bottom = 40.0
+text = "🔒 门锁着"
+horizontal_alignment = 1
+
+[node name="OptionsContainer" type="VBoxContainer" parent="UI/DoorInteractionPanel/Panel"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 240.0
+offset_bottom = 200.0
+
+[node name="StatusLabel" type="Label" parent="UI/DoorInteractionPanel/Panel"]
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 210.0
+offset_right = 240.0
+offset_bottom = 240.0
+text = "状态信息"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="EndingScreen" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_end")
+
+[node name="MainPanel" type="Panel" parent="UI/EndingScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -350.0
+offset_right = 300.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="UI/EndingScreen/MainPanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 580.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 36
+text = "结局标题"
+horizontal_alignment = 1
+
+[node name="TypeLabel" type="Label" parent="UI/EndingScreen/MainPanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 580.0
+offset_bottom = 95.0
+theme_override_font_sizes/font_size = 18
+text = "结局类型"
+horizontal_alignment = 1
+
+[node name="RatingLabel" type="Label" parent="UI/EndingScreen/MainPanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 580.0
+offset_bottom = 135.0
+theme_override_font_sizes/font_size = 28
+text = "评级: S"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="UI/EndingScreen/MainPanel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 145.0
+offset_right = 560.0
+offset_bottom = 230.0
+text = "结局描述..."
+autowrap_mode = 2
+
+[node name="StatsContainer" type="VBoxContainer" parent="UI/EndingScreen/MainPanel"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 250.0
+offset_right = 560.0
+offset_bottom = 520.0
+
+[node name="ButtonContainer" type="HBoxContainer" parent="UI/EndingScreen/MainPanel"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 560.0
+offset_right = 500.0
+offset_bottom = 600.0
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="UI/EndingScreen/MainPanel/ButtonContainer"]
+layout_mode = 2
+text = "重新开始"
+
+[node name="QuitButton" type="Button" parent="UI/EndingScreen/MainPanel/ButtonContainer"]
+layout_mode = 2
+text = "退出游戏"
