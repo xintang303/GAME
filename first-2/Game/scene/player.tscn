@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://cql2garwnol2j" path="res://Asset/Animations/Player_Idle.png" id="1_k8pyd"]
 [ext_resource type="Texture2D" uid="uid://dhtqf6wj4h4w4" path="res://Asset/Animations/Shadow.png" id="2_ga3ba"]
 [ext_resource type="Texture2D" uid="uid://ckwmbttm2h0m0" path="res://Asset/Animations/Player_Run.png" id="3_0553o"]
+[ext_resource type="Script" uid="uid://7e1syokhpo1d" path="res://Game/Script/SrateMachine/state_machine.gd" id="5_oa6np"]
+[ext_resource type="Script" uid="uid://pyr7bf0pf5i5" path="res://Game/Script/SrateMachine/PlayerStates/player_idle.gd" id="6_ygi1f"]
+[ext_resource type="Script" uid="uid://ixsas3uyw4v6" path="res://Game/Script/SrateMachine/PlayerStates/player_run.gd" id="7_bv4fq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0553o"]
 radius = 4.0
@@ -473,6 +476,7 @@ animations = [{
 
 [node name="player" type="CharacterBody2D" unique_id=533816156]
 y_sort_enabled = true
+collision_layer = 2
 script = ExtResource("1_ga3ba")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921434639]
@@ -480,14 +484,31 @@ shape = SubResource("CircleShape2D_0553o")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=668510665]
 sprite_frames = SubResource("SpriteFrames_cvj8v")
-animation = &"Idle_Up"
-frame_progress = 0.67226017
+animation = &"Idle_Down"
 offset = Vector2(0, -20)
 
 [node name="Sprite2D_shadow" type="Sprite2D" parent="." unique_id=560412400]
+modulate = Color(1, 1, 1, 0.5882353)
 position = Vector2(0, -1)
 texture = ExtResource("2_ga3ba")
 offset = Vector2(0, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1004546347]
 zoom = Vector2(3, 3)
+
+[node name="StateMachine" type="Node" parent="." unique_id=1824068398]
+script = ExtResource("5_oa6np")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1688589572]
+script = ExtResource("6_ygi1f")
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=1948600609]
+script = ExtResource("7_bv4fq")
+
+[node name="DebugLabel" type="Label" parent="." unique_id=215902882]
+z_index = 100
+offset_left = 7.0
+offset_right = 47.0
+offset_bottom = 23.0
+scale = Vector2(0.3, 0.3)
+text = "state"

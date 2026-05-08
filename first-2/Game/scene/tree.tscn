@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ddy51igw82cp2"]
+
+[ext_resource type="Texture2D" uid="uid://joiqctjqwpio" path="res://Asset/Level/TreeAndGrass.png" id="1_144sk"]
+
+[node name="Tree" type="Node2D" unique_id=1774788308]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1150001785]
+texture = ExtResource("1_144sk")
+offset = Vector2(0, -40)
+region_enabled = true
+region_rect = Rect2(48, 0, 64, 96)

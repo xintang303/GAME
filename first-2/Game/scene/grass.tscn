@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c6kd2n8pxnaqp"]
+
+[ext_resource type="Script" uid="uid://r11mvk58k80w" path="res://Game/Script/grass.gd" id="1_1jj83"]
+[ext_resource type="Texture2D" uid="uid://joiqctjqwpio" path="res://Asset/Level/TreeAndGrass.png" id="1_miueq"]
+[ext_resource type="Script" uid="uid://dy6c510j3ycnu" path="res://Game/Script/random_region.gd" id="3_xkd54"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v2qgd"]
+size = Vector2(40, 10)
+
+[node name="Grass" type="Area2D" unique_id=1102488118]
+y_sort_enabled = true
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_1jj83")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=485038090]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_v2qgd")
+
+[node name="Sprite2D_Back" type="Sprite2D" parent="." unique_id=1320421808]
+position = Vector2(0, -20)
+texture = ExtResource("1_miueq")
+offset = Vector2(0, 4)
+region_enabled = true
+region_rect = Rect2(0, 96, 48, 32)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=152289445]
+texture = ExtResource("1_miueq")
+offset = Vector2(0, -10)
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 32)
+script = ExtResource("3_xkd54")
+randomRegions = Array[Rect2]([Rect2(0, 0, 48, 32), Rect2(0, 32, 48, 32), Rect2(0, 64, 48, 32), Rect2(0, 0, 48, 32), Rect2(0, 0, 48, 32)])
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
